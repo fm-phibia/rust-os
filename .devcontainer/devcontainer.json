@@ -1,0 +1,16 @@
+{
+  "name": "rust-os",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  // bootimage(cargo bootimage) と cargo-make(Makefile.toml) を導入。
+  // workspaceFolder で実行されるため rust-toolchain.toml が効き nightly でビルドされる。
+  "postCreateCommand": "cargo install bootimage cargo-make",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "rust-lang.rust-analyzer"
+      ]
+    }
+  }
+}
